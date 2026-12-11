@@ -1,0 +1,58 @@
+LIBRARY DASHBOARD — DAX MEASURES
+Source: Library_dashbroad.pbix
+
+These are the 14 measure expressions read from the Power BI model.
+
+1. Average Rating
+AVERAGE('Book Reviews'[Rating])
+
+2. Count Rating
+COUNT('Book Reviews'[Review ID])
+
+3. Total Books
+DISTINCTCOUNT('Books Inventory'[Book ID])
+
+4. Total Genres
+DISTINCTCOUNT('Books Inventory'[Genre])
+
+5. Total Author
+DISTINCTCOUNT('Books Inventory'[Author])
+
+6. Total Members
+DISTINCTCOUNT('Members'[Member ID])
+
+7. Active Members
+CALCULATE(
+    COUNT('Members'[Member ID]),
+    'Members'[Membership Status] = "Active"
+)
+
+8. Suspended Members
+CALCULATE(
+    COUNT('Members'[Member ID]),
+    'Members'[Membership Status] = "Suspended"
+)
+
+9. Sum of Monthly Salary
+SUM(Staff[Monthly Salary])
+
+10. Count of Staff ID
+COUNT(Staff[Staff ID])
+
+11. Total Transactions
+COUNT(Transactions[Transaction ID])
+
+12. Total Fine Amount
+SUM(Transactions[Fine Amount])
+
+13. Average Fine
+AVERAGE(Transactions[Fine Amount])
+
+14. Fine Status
+IF(
+    Transactions[Total Fine Amount] > 0,
+    "Fine Applied",
+    "No Fine"
+)
+
+Note: This file contains the model measures extracted from the PBIX. It does not include SQL queries or Power Query (M) steps; those are separate formula/query languages.
